@@ -71,37 +71,3 @@ Returns `similarity`, `matched_skills`, `missing_skills`, `evidence`, `note`, `r
 pip install -r requirements-dev.txt
 pytest -q
 ```
-
-Tests use a deterministic fake encoder; they do **not** prove the quality of the real embedding model or LLM. For full end-to-end verification, run the app with Ollama and manually compare retrieved passages to their sources.
-
-## Evaluation before claiming performance
-
-Create a labeled set of job requirements and relevant resume chunks, then calculate Precision@K/Recall@K. Also measure unsupported LLM claims and latency. **Do not invent accuracy percentages for your resume.** See [evaluation plan](docs/EVALUATION.md).
-
-## Privacy, security and limitations
-
-- This project is intended for **local single-user development**. There is no authentication, rate limiting, TLS, or secure multi-user isolation. **Do not expose it on a public server or process real applicant data without these controls and a privacy review.**
-- Model downloads may contact Hugging Face; Ollama inference runs locally when configured as documented.
-- PDF parser accepts text PDFs only; scanned PDFs require OCR (not included).
-- LLMs can hallucinate or mishandle adversarial text despite prompt instructions; always verify citations.
-- Semantic similarity is not a probability of candidate suitability; exact keyword detection misses synonyms and nuanced skills.
-- No personal resumes should be committed to Git. Test data is synthetic.
-- Docker/CI are provided but do not imply the system has passed production security, scalability, or load testing.
-
-## GitHub publishing
-
-1. Review source and sample data; never commit private resumes, API tokens, `.env`, model weights, or caches.
-2. Replace this README's demo placeholders with **your own verified screenshots** after running the app.
-3. Run tests locally, then `git init`, `git add .`, `git commit -m "Initial ResumeMatch AI release"`.
-4. Create an empty GitHub repository called `resume-match-ai` and run the `git remote add origin ...` / `git push -u origin main` commands shown by GitHub. Ensure `git branch -M main` first.
-5. Wait for the GitHub Actions CI check to pass. Add project description, topics (`rag`, `llm`, `nlp`, `faiss`, `fastapi`, `streamlit`) and a demo video.
-
-## Resume bullet examples (use only once personally verified)
-
-- Built a local-first resume analysis platform using Sentence Transformers, FAISS vector retrieval, and LLM-powered evidence-grounded coaching.
-- Developed FastAPI endpoints and a Streamlit dashboard for semantic skill comparison, cited evidence retrieval, and explainable resume feedback.
-- Added automated API/domain tests and GitHub Actions CI, with Docker Compose for reproducible local deployment.
-
-## License
-
-MIT. Check the individual model and dependency licenses for your intended use.
